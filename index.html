@@ -124,7 +124,7 @@
   .project .lede{font-size:19px;color:var(--slate);max-width:34em;margin:0 0 24px}
   .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0 0 28px;padding:0;list-style:none}
   .facts li{border-top:2px solid var(--ink);padding-top:12px}
-  .facts b{display:block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:19px;font-weight:600;margin-bottom:4px}
+  .facts b{display:block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:19px;font-weight:600;line-height:1.25;margin-bottom:10px}
   .facts span{color:var(--slate);font-size:15.5px}
   .project .by{font-size:15.5px;color:var(--slate);max-width:38em;margin:-10px 0 24px}
   .challenge{border-left:2px solid var(--signal);padding:2px 0 2px 20px;margin:0 0 26px;max-width:46em}
@@ -399,10 +399,10 @@
 
       <ul class="facts">
         <li lang="it"><b>Dati protetti</b><span>I dati restano sul computer, cifrati. Backup automatici giornalieri protetti da password (AES-256-GCM).</span></li>
-        <li lang="it"><b>Pronta a crescere</b><span>La logica è separata da Electron, così una versione mobile riusa lo stesso codice.</span></li>
+        <li lang="it"><b>Pronta a crescere</b><span>Le schermate leggono e salvano i dati solo tramite un livello di repository, imposto da una regola ESLint: una futura versione mobile potrà cambiare il modo di salvare i dati senza riscrivere l'interfaccia.</span></li>
         <li lang="it"><b>Verificata a ogni modifica</b><span>Oltre 170 test automatici (Vitest + Playwright). CI su GitHub Actions con scansione dei segreti e test di aggiornamento dell'installer.</span></li>
         <li lang="en"><b>Protected data</b><span>Data stays on the computer, encrypted. Daily automatic backups protected by a password (AES-256-GCM).</span></li>
-        <li lang="en"><b>Ready to grow</b><span>Logic is decoupled from Electron, so a mobile version can reuse the same code.</span></li>
+        <li lang="en"><b>Ready to grow</b><span>Screens read and save data only through a repository layer, enforced by an ESLint rule: a future mobile version can change how data is stored without rewriting the interface.</span></li>
         <li lang="en"><b>Checked on every change</b><span>Over 170 automated tests (Vitest + Playwright). CI on GitHub Actions with secret scanning and an installer upgrade test.</span></li>
       </ul>
       <div class="challenge" lang="it">
