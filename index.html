@@ -127,6 +127,10 @@
   .facts b{display:block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:19px;font-weight:600;margin-bottom:4px}
   .facts span{color:var(--slate);font-size:15.5px}
   .project .by{font-size:15.5px;color:var(--slate);max-width:38em;margin:-10px 0 24px}
+  .challenge{border-left:2px solid var(--signal);padding:2px 0 2px 20px;margin:0 0 26px;max-width:46em}
+  .challenge h4{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:19px;font-weight:600;margin:0 0 4px}
+  .challenge p{margin:0;color:var(--slate);font-size:15.5px}
+  .stack .source{white-space:nowrap}
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 28px}
   .gallery figure{margin:0;min-width:0}
   .gallery figure:first-child{grid-column:1 / -1}
@@ -401,7 +405,15 @@
         <li lang="en"><b>Ready to grow</b><span>Logic is decoupled from Electron, so a mobile version can reuse the same code.</span></li>
         <li lang="en"><b>Checked on every change</b><span>Over 170 automated tests (Vitest + Playwright). CI on GitHub Actions with secret scanning and an installer upgrade test.</span></li>
       </ul>
-      <p class="stack">Electron, React, TypeScript, zod, Vitest, Playwright</p>
+      <div class="challenge" lang="it">
+        <h4>Una sfida risolta</h4>
+        <p>Su Windows antivirus e indicizzazione a volte bloccavano il file dei dati per un istante: il salvataggio falliva. Ora è atomico (file temporaneo + rename) con nuovi tentativi; se fallisce comunque, la modifica resta in memoria, l'app avvisa e riprova da sola. Verificato con test che simulano il blocco.</p>
+      </div>
+      <div class="challenge" lang="en">
+        <h4>A challenge I solved</h4>
+        <p>On Windows, the antivirus or indexer sometimes locked the data file for a few milliseconds and saving failed. Saving is now atomic (temporary file + rename) with retries; if it still fails, the change stays in memory, a warning appears and the app retries on its own. Verified by tests that simulate the lock.</p>
+      </div>
+      <p class="stack">Electron, React, TypeScript, zod, Vitest, Playwright · <span class="source" lang="it">Codice sorgente disponibile su richiesta</span><span class="source" lang="en">Source code available on request</span></p>
 
       <dialog class="lightbox" id="lightbox" aria-label="Immagine ingrandita">
         <button class="close" type="button" aria-label="Chiudi">&times;</button>
