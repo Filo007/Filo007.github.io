@@ -14,6 +14,9 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Filippo Mugnai">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -123,10 +126,21 @@
   .facts li{border-top:2px solid var(--ink);padding-top:12px}
   .facts b{display:block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:19px;font-weight:600;margin-bottom:4px}
   .facts span{color:var(--slate);font-size:15.5px}
-  .shots{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:0 0 20px}
-  .shots figure{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-  .shots img{display:block;width:100%;height:100%;object-fit:cover}
-  .shots figure:first-child{grid-row:span 2}
+  .project .by{font-size:15.5px;color:var(--slate);max-width:38em;margin:-10px 0 24px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 28px}
+  .gallery figure{margin:0;min-width:0}
+  .gallery figure:first-child{grid-column:1 / -1}
+  .shot{display:block;padding:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--console);cursor:zoom-in;width:100%;box-shadow:0 18px 40px -26px rgba(16,26,46,.5)}
+  .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;transition:transform .3s ease}
+  .shot:hover img{transform:scale(1.015)}
+  .gallery figcaption,.demo figcaption{font-size:13.5px;color:var(--slate);margin:8px 2px 0;line-height:1.4}
+  .demo{margin:0 0 32px}
+  .demo video{display:block;width:100%;height:auto;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:10px;background:var(--console);box-shadow:0 18px 40px -26px rgba(16,26,46,.5)}
+  .lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1600px);max-height:94vh;overflow:visible}
+  .lightbox::backdrop{background:rgba(10,17,32,.86)}
+  .lightbox img{display:block;max-width:min(96vw,1600px);max-height:88vh;width:auto;height:auto;border-radius:8px}
+  .lightbox p{color:#d7e0ee;font-size:14px;margin:10px 2px 0}
+  .lightbox .close{position:absolute;top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;border:1px solid #2a3653;background:#101a2e;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 
   /* skills */
   .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
@@ -151,8 +165,8 @@
     .what{padding-right:0}
     .art{position:static;display:block;width:112px;height:67px;margin:0 0 10px}
     .facts,.skills{grid-template-columns:1fr;gap:20px}
-    .shots{grid-template-columns:1fr}
-    .shots figure:first-child{grid-row:auto}
+    .gallery{grid-template-columns:1fr;gap:16px}
+    .lightbox .close{top:8px;right:8px}
     .top nav a{display:none}
     .console{font-size:12.5px}
     .ui{width:100%;margin-top:14px}
@@ -161,6 +175,7 @@
     html{scroll-behavior:auto}
     .js .console li{opacity:1}
     .bar i, .ui-bar i{transition:none}
+    .shot img{transition:none}
   }
 </style>
 </head>
@@ -347,24 +362,52 @@
     <div>
       <h3 lang="it">Il gestionale di un personal trainer</h3>
       <h3 lang="en">A personal trainer's management app</h3>
-      <p class="lede" lang="it">App desktop costruita per mio fratello, personal trainer: segue i suoi atleti, i loro esercizi e i piani di allenamento mese per mese.</p>
-      <p class="lede" lang="en">A desktop app built for my brother, a personal trainer: it tracks his athletes, their exercises and month-by-month training plans.</p>
+      <p class="lede" lang="it">App desktop costruita per mio fratello, personal trainer: segue i suoi atleti, i loro esercizi e i piani di allenamento mese per mese. La beta 0.9.0 è in uso reale.</p>
+      <p class="lede" lang="en">A desktop app built for my brother, a personal trainer: it tracks his athletes, their exercises and month-by-month training plans. Beta 0.9.0 is in real use.</p>
+      <p class="by" lang="it">Sviluppata guidando Claude Code: requisiti, architettura, sicurezza e review sono a cura mia.</p>
+      <p class="by" lang="en">Built by directing Claude Code: requirements, architecture, security and code review are my own work.</p>
 
-      <div class="shots">
-        <figure><img src="img/app-1.png" alt="Dashboard dell'app" onerror="this.parentElement.remove()"></figure>
-        <figure><img src="img/app-2.png" alt="Scheda atleta" onerror="this.parentElement.remove()"></figure>
-        <figure><img src="img/app-3.png" alt="Mappa muscolare degli esercizi" onerror="this.parentElement.remove()"></figure>
+      <div class="gallery">
+        <figure>
+          <a class="shot" href="img/app-training-dashboard.webp"><img src="img/app-training-dashboard.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Dashboard dell'app: atleti attivi, allenamenti della settimana, carico sollevato, mappa muscolare del volume settimanale e atleti che si allenano oggi"></a>
+          <figcaption><span lang="it">Dashboard. Dati di esempio inventati.</span><span lang="en">Dashboard. Made-up sample data.</span></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="img/app-training-piano.webp"><img src="img/app-training-piano.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Piano di allenamento mensile di un atleta diviso in quattro settimane, con esercizi, serie, ripetizioni, carico, recupero e tempo per ogni giorno"></a>
+          <figcaption><span lang="it">Piano mensile</span><span lang="en">Monthly plan</span></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="img/app-training-progressi.webp"><img src="img/app-training-progressi.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Progressi di un atleta: grafico del peso corporeo nel tempo e grafico del carico per esercizio settimana per settimana"></a>
+          <figcaption><span lang="it">Progressi dell'atleta</span><span lang="en">Athlete progress</span></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="img/app-training-atleti.webp"><img src="img/app-training-atleti.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Elenco degli atleti con ricerca, filtri, obiettivo e avanzamento del piano di ciascuno"></a>
+          <figcaption><span lang="it">Atleti</span><span lang="en">Athletes</span></figcaption>
+        </figure>
       </div>
 
+      <figure class="demo">
+        <video id="demo" width="1440" height="900" muted loop playsinline autoplay preload="metadata" poster="img/app-training-navigazione-copertina.webp" aria-label="Video di 24 secondi senza audio: navigazione tra dashboard, atleti, progressi, piano mensile e catalogo esercizi">
+          <source src="img/app-training-navigazione.mp4" type="video/mp4">
+        </video>
+        <figcaption><span lang="it">Navigazione nell'app, 24 secondi, senza audio.</span><span lang="en">Navigating the app, 24 seconds, no sound.</span></figcaption>
+      </figure>
+
       <ul class="facts">
-        <li lang="it"><b>Dati protetti</b><span>Le note sanitarie degli atleti sono cifrate in un database SQLite locale.</span></li>
+        <li lang="it"><b>Dati protetti</b><span>I dati restano sul computer, cifrati. Backup automatici giornalieri protetti da password (AES-256-GCM).</span></li>
         <li lang="it"><b>Pronta a crescere</b><span>La logica è separata da Electron, così una versione mobile riusa lo stesso codice.</span></li>
-        <li lang="it"><b>Verificata a ogni modifica</b><span>CI con controlli TypeScript, test unitari ed end-to-end e scansione dei segreti.</span></li>
-        <li lang="en"><b>Protected data</b><span>Athletes' health notes are encrypted in a local SQLite database.</span></li>
+        <li lang="it"><b>Verificata a ogni modifica</b><span>Oltre 170 test automatici (Vitest + Playwright). CI su GitHub Actions con scansione dei segreti e test di aggiornamento dell'installer.</span></li>
+        <li lang="en"><b>Protected data</b><span>Data stays on the computer, encrypted. Daily automatic backups protected by a password (AES-256-GCM).</span></li>
         <li lang="en"><b>Ready to grow</b><span>Logic is decoupled from Electron, so a mobile version can reuse the same code.</span></li>
-        <li lang="en"><b>Checked on every change</b><span>CI with TypeScript checks, unit and end-to-end tests and secret scanning.</span></li>
+        <li lang="en"><b>Checked on every change</b><span>Over 170 automated tests (Vitest + Playwright). CI on GitHub Actions with secret scanning and an installer upgrade test.</span></li>
       </ul>
-      <p class="stack">Electron, React, TypeScript, SQLite, GitHub Actions</p>
+      <p class="stack">Electron, React, TypeScript, zod, Vitest, Playwright</p>
+
+      <dialog class="lightbox" id="lightbox" aria-label="Immagine ingrandita">
+        <button class="close" type="button" aria-label="Chiudi">&times;</button>
+        <img alt="">
+        <p></p>
+      </dialog>
     </div>
   </div>
 </section>
@@ -452,6 +495,25 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce){ lines.forEach(apply); }
   else { lines.forEach((l,i)=>setTimeout(()=>apply(l), 500 + i*600)); }
+
+  // project video: no autoplay with reduced motion, controls instead
+  const demo = document.getElementById('demo');
+  if (reduce){ demo.removeAttribute('autoplay'); demo.pause(); demo.controls = true; }
+
+  // gallery lightbox
+  const box = document.getElementById('lightbox');
+  if (box && typeof box.showModal === 'function'){
+    const boxImg = box.querySelector('img'), boxCap = box.querySelector('p');
+    document.querySelectorAll('.gallery .shot').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const img = a.querySelector('img');
+      boxImg.src = a.href; boxImg.alt = img.alt;
+      boxCap.textContent = [...a.parentElement.querySelectorAll('figcaption span')].find(s => getComputedStyle(s).display !== 'none')?.textContent || '';
+      box.showModal();
+    }));
+    box.querySelector('.close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
+  }
 </script>
 </body>
 </html>
